@@ -8,6 +8,8 @@ This project maps a clean, custom-built social network of 12 nodes and 22 edges 
 ### Insight Communicated
 The network exposes high clustering within specific groups, showing that while my friends interact heavily amongst themselves, **Friend_E** and **Me** act as the unique structural bottlenecks bridging distinct social circles.
 
+ https://emanuelpreston.github.io/DATA-ANALYTICS-WEEK-6-ASSIGNMENT/network.html 
+
 ## Data Schema & Attributes
 - **Nodes (`nodes.csv`)**: Represent anonymised individuals.
   - `group`: Categorical classification (Core, University, High School, Family).
