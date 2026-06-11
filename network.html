@@ -1,0 +1,164 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#2c3e50", "font": {"color": "#333333"}, "id": "Me", "label": "Me", "shape": "dot", "title": "Group: Core", "value": 42}, {"color": "#3498db", "font": {"color": "#333333"}, "id": "Friend_A", "label": "Friend A", "shape": "dot", "title": "Group: University", "value": 30}, {"color": "#3498db", "font": {"color": "#333333"}, "id": "Friend_B", "label": "Friend B", "shape": "dot", "title": "Group: University", "value": 24}, {"color": "#3498db", "font": {"color": "#333333"}, "id": "Friend_C", "label": "Friend C", "shape": "dot", "title": "Group: University", "value": 24}, {"color": "#3498db", "font": {"color": "#333333"}, "id": "Friend_D", "label": "Friend D", "shape": "dot", "title": "Group: University", "value": 12}, {"color": "#e67e22", "font": {"color": "#333333"}, "id": "Friend_E", "label": "Friend E", "shape": "dot", "title": "Group: High_School", "value": 36}, {"color": "#e67e22", "font": {"color": "#333333"}, "id": "Friend_F", "label": "Friend F", "shape": "dot", "title": "Group: High_School", "value": 18}, {"color": "#e67e22", "font": {"color": "#333333"}, "id": "Friend_G", "label": "Friend G", "shape": "dot", "title": "Group: High_School", "value": 18}, {"color": "#e67e22", "font": {"color": "#333333"}, "id": "Friend_H", "label": "Friend H", "shape": "dot", "title": "Group: High_School", "value": 6}, {"color": "#2ecc71", "font": {"color": "#333333"}, "id": "Relative_A", "label": "Relative A", "shape": "dot", "title": "Group: Family", "value": 24}, {"color": "#2ecc71", "font": {"color": "#333333"}, "id": "Relative_B", "label": "Relative B", "shape": "dot", "title": "Group: Family", "value": 18}, {"color": "#2ecc71", "font": {"color": "#333333"}, "id": "Relative_C", "label": "Relative C", "shape": "dot", "title": "Group: Family", "value": 12}]);
+                  edges = new vis.DataSet([{"color": "#bdc3c7", "from": "Me", "title": "Messages/wk: 45", "to": "Friend_A", "value": 5.625}, {"color": "#bdc3c7", "from": "Me", "title": "Messages/wk: 30", "to": "Friend_B", "value": 3.75}, {"color": "#bdc3c7", "from": "Me", "title": "Messages/wk: 25", "to": "Friend_E", "value": 3.125}, {"color": "#bdc3c7", "from": "Me", "title": "Messages/wk: 50", "to": "Relative_A", "value": 6.25}, {"color": "#bdc3c7", "from": "Me", "title": "Messages/wk: 10", "to": "Friend_C", "value": 1.25}, {"color": "#bdc3c7", "from": "Me", "title": "Messages/wk: 5", "to": "Friend_F", "value": 1}, {"color": "#bdc3c7", "from": "Me", "title": "Messages/wk: 8", "to": "Relative_B", "value": 1}, {"color": "#bdc3c7", "from": "Friend_A", "title": "Messages/wk: 40", "to": "Friend_B", "value": 5.0}, {"color": "#bdc3c7", "from": "Friend_A", "title": "Messages/wk: 15", "to": "Friend_C", "value": 1.875}, {"color": "#bdc3c7", "from": "Friend_A", "title": "Messages/wk: 12", "to": "Friend_D", "value": 1.5}, {"color": "#bdc3c7", "from": "Friend_A", "title": "Messages/wk: 15", "to": "Friend_E", "value": 1.875}, {"color": "#bdc3c7", "from": "Friend_B", "title": "Messages/wk: 20", "to": "Friend_C", "value": 2.5}, {"color": "#bdc3c7", "from": "Friend_B", "title": "Messages/wk: 8", "to": "Friend_E", "value": 1}, {"color": "#bdc3c7", "from": "Friend_E", "title": "Messages/wk: 30", "to": "Friend_F", "value": 3.75}, {"color": "#bdc3c7", "from": "Friend_E", "title": "Messages/wk: 18", "to": "Friend_G", "value": 2.25}, {"color": "#bdc3c7", "from": "Friend_E", "title": "Messages/wk: 12", "to": "Relative_A", "value": 1.5}, {"color": "#bdc3c7", "from": "Relative_A", "title": "Messages/wk: 40", "to": "Relative_B", "value": 5.0}, {"color": "#bdc3c7", "from": "Relative_A", "title": "Messages/wk: 30", "to": "Relative_C", "value": 3.75}, {"color": "#bdc3c7", "from": "Friend_C", "title": "Messages/wk: 35", "to": "Friend_D", "value": 4.375}, {"color": "#bdc3c7", "from": "Friend_F", "title": "Messages/wk: 22", "to": "Friend_G", "value": 2.75}, {"color": "#bdc3c7", "from": "Friend_G", "title": "Messages/wk: 15", "to": "Friend_H", "value": 1.875}, {"color": "#bdc3c7", "from": "Relative_B", "title": "Messages/wk: 35", "to": "Relative_C", "value": 4.375}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "forceAtlas2Based": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.01,
+            "damping": 0.4,
+            "gravitationalConstant": -50,
+            "springConstant": 0.08,
+            "springLength": 100
+        },
+        "solver": "forceAtlas2Based",
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
